@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>拍照小商店</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/photo-shop/manifest.webmanifest">
 <meta name="theme-color" content="#ff6b9a">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="/photo-shop/icon-192.png">
+<link rel="apple-touch-icon" href="/photo-shop/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小商店">
 <style>
@@ -64,7 +64,7 @@ async function currentUrl() {
     const r = await fetchT('https://api.github.com/repos/fairy0805/photo-shop/contents/url.txt?ref=main', { cache: 'no-store' });
     if (r.ok) { const j = await r.json(); return decodeURIComponent(escape(atob(j.content.replace(/\s/g, '')))).trim(); }
   } catch {}
-  const r = await fetchT('url.txt?t=' + Date.now(), { cache: 'no-store' });
+  const r = await fetchT('/photo-shop/url.txt?t=' + Date.now(), { cache: 'no-store' });
   return (await r.text()).trim();
 }
 async function alive(url) {
@@ -95,7 +95,7 @@ let ask = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('install').hidden = false; });
 $('install').onclick = async () => { if (!ask) return; ask.prompt(); await ask.userChoice; ask = null; $('install').hidden = true; };
 if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) $('iosTip').hidden = false;
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/photo-shop/sw.js').catch(() => {});
 </script>
 </body>
 </html>
