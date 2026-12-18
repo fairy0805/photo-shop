@@ -53,7 +53,7 @@ if (sv) {
   try {
     const d = JSON.parse(decodeURIComponent(sv[1]));
     const old = saved();
-    if (d.p && (!old || !old.p)) localStorage.setItem(KEY, JSON.stringify({ p: d.p, n: d.n, c: d.c }));
+    if (d.p) localStorage.setItem(KEY, JSON.stringify({ p: d.p, n: d.n, c: d.c }));   // 最新登入的就是你
     if (d.ret && /^https?:\/\//.test(d.ret)) { location.replace(d.ret.replace(/#.*$/, '') + '#gated'); }
   } catch { history.replaceState(null, '', location.pathname); }
 } else go();
