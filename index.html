@@ -41,6 +41,9 @@
 <script>
 // 這個入口網址永遠不變：它會找到商店現在的連結，並記得你是誰（名字、金幣不會不見）
 const KEY = 'shopIdentity';
+let timer = null;
+// 每個網路請求最多等 12 秒，不會卡住
+const fetchT = (u, o = {}) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), 12000); return fetch(u, { ...o, signal: c.signal }).finally(() => clearTimeout(t)); };
 const $ = id => document.getElementById(id);
 const saved = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
 
@@ -58,20 +61,18 @@ if (sv) {
 async function currentUrl() {
   // 先問 GitHub API（比較即時），不行再讀 url.txt
   try {
-    const r = await fetch('https://api.github.com/repos/fairy0805/photo-shop/contents/url.txt?ref=main', { cache: 'no-store' });
+    const r = await fetchT('https://api.github.com/repos/fairy0805/photo-shop/contents/url.txt?ref=main', { cache: 'no-store' });
     if (r.ok) { const j = await r.json(); return decodeURIComponent(escape(atob(j.content.replace(/\s/g, '')))).trim(); }
   } catch {}
-  const r = await fetch('url.txt?t=' + Date.now(), { cache: 'no-store' });
+  const r = await fetchT('url.txt?t=' + Date.now(), { cache: 'no-store' });
   return (await r.text()).trim();
 }
 async function alive(url) {
   try {
-    const c = new AbortController(); setTimeout(() => c.abort(), 12000);
-    const r = await fetch(url + '/api/version', { cache: 'no-store', signal: c.signal });
+    const r = await fetchT(url + '/api/version', { cache: 'no-store' });
     return r.ok;
   } catch { return false; }
 }
-let timer = null;
 async function go() {
   clearTimeout(timer);
   $('closed').hidden = true; $('spin').hidden = false; $('msg').textContent = '正在找商店…';
