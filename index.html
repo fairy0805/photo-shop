@@ -80,7 +80,7 @@ async function go() {
     if (/^https:\/\//.test(url) && await alive(url)) {
       $('msg').textContent = '找到了！正在打開…';
       const me = saved();
-      location.replace(me && me.p ? url + '/#move=' + encodeURIComponent(JSON.stringify(me)) : url + '/#gate');
+      location.replace(me && me.p ? url + '/#move=' + encodeURIComponent(JSON.stringify({ ...me, g: 1 })) : url + '/#gate');
       return;
     }
   } catch {}
