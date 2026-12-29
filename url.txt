@@ -1,1 +1,1 @@
-https://api.trycloudflare.com
+https://trainer-judy-wilson-deaths.trycloudflare.com
