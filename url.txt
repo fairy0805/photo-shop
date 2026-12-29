@@ -1,1 +1,1 @@
-https://herbs-edgar-proposed-somebody.trycloudflare.com
+https://api.trycloudflare.com
